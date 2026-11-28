@@ -43,12 +43,22 @@ CREATE INDEX IF NOT EXISTS dm_pair_id ON private_messages(sender_id, recipient_i
 
 app.use(express.json({ limit: "20kb" }));
 app.use(express.urlencoded({ extended: false }));
-app.use(session({
- secret: process.env.SESSION_SECRET || "development-only-change-this-secret-before-deploying",
- resave: false,
- saveUninitialized: false,
- cookie: { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", maxAge: 7 * 24 * 60 * 60 * 1000 }
-}));
+app.set("trust proxy", 1);
+
+const sessionMiddleware = session({
+  secret: process.env.SESSION_SECRET || "development-only-change-this-secret-before-deploying",
+  resave: false,
+  saveUninitialized: false,
+  cookie: {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    maxAge: 7 * 24 * 60 * 60 * 1000
+  }
+});
+
+app.use(sessionMiddleware);
+io.engine.use(sessionMiddleware);
 app.use(express.static(path.join(__dirname, "public")));
 
 const authLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 30, standardHeaders: true, legacyHeaders: false });
