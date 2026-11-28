@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5e8dc"><title>Little Moon Café</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+<div id="authView" class="auth-shell">
+ <section class="auth-art">
+  <div class="brand-mark">☾</div><p class="eyebrow">A LITTLE PLACE TO BELONG</p>
+  <h1>Little Moon<br><em>Café</em></h1>
+  <p class="auth-copy">A warm cup, a quiet corner, and friendly faces. Your little escape is just a login away.</p>
+  <div class="auth-illustration"><div class="window"><span>✦</span><span>☾</span><span>✧</span></div><div class="shop-sign">OPEN<br><small>for daydreams</small></div><div class="cup">☕</div><div class="plant">♧</div></div>
+  <p class="tiny-note">Take your time. You're right on time. ✿</p>
+ </section>
+ <section class="auth-panel">
+  <div class="auth-card">
+   <div class="mobile-brand">☾ Little Moon Café</div>
+   <div class="tabs"><button class="tab active" data-mode="login">Log in</button><button class="tab" data-mode="register">Create account</button></div>
+   <h2 id="authTitle">Welcome back!</h2><p id="authSubtitle" class="muted">Your favorite corner saved you a seat.</p>
+   <form id="authForm">
+    <label>Username<input id="username" autocomplete="username" minlength="3" maxlength="18" required placeholder="your_cozy_name"></label>
+    <label>Password<input id="password" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters"></label>
+    <p id="authError" class="error" role="alert"></p>
+    <button class="primary full" id="authSubmit">Enter the café <span>→</span></button>
+   </form>
+   <p class="legal">By joining, please be kind, respect boundaries, and keep personal information private.</p>
+  </div>
+ </section>
+</div>
+<div id="appView" class="app-shell hidden">
+ <aside class="sidebar">
+  <a class="brand" href="#"><span class="brand-icon">☾</span><span>Little Moon<small>COZY COMMUNITY</small></span></a>
+  <div class="profile-mini"><div class="avatar" id="sideAvatar">🐱</div><div class="profile-text"><strong id="sideName">Guest</strong><small id="sideStatus">Sipping something warm ☕</small></div><button id="editProfile" class="icon-btn" title="Edit profile">✎</button></div>
+  <p class="side-label">YOUR LITTLE WORLD</p>
+  <nav id="roomNav">
+   <button class="room-link selected" data-room="main-hall"><span>☕</span><span>Main Hall<small>the cozy gathering place</small></span></button>
+   <button class="room-link" data-room="garden"><span>🌿</span><span>Secret Garden<small>a breath of fresh air</small></span></button>
+   <button class="room-link" data-room="study-nook"><span>📚</span><span>Study Nook<small>quiet company</small></span></button>
+   <button class="room-link" data-room="stargazing"><span>🌙</span><span>Stargazing Lounge<small>late-night thoughts</small></span></button>
+  </nav>
+  <div class="sidebar-bottom"><div class="online-note"><span class="online-dot"></span><span>You're in your own little world</span></div><button id="logoutBtn" class="logout">↪ Log out</button></div>
+ </aside>
+ <main class="main-area">
+  <header class="topbar"><div><p class="eyebrow" id="dateLabel">A PLACE TO UNWIND</p><h2 id="roomTitle">The Main Hall <span>☕</span></h2></div><div class="top-actions"><div class="weather-pill">☀️ <span>Take it slow today</span></div><button class="mobile-menu" id="mobileMenu">☰</button></div></header>
+  <div class="welcome-banner"><div><p class="eyebrow">A LITTLE REMINDER</p><h3>There's always room<br>for one more. <span>✿</span></h3><p>Pull up a chair and say hello.</p></div><div class="banner-art"><span class="sparkle s1">✧</span><span class="sparkle s2">✦</span><div class="banner-cup">☕</div><div class="banner-steam">〰</div></div></div>
+  <section class="chat-card">
+   <div class="chat-heading"><div><h3 id="chatTitle">A seat at the table</h3><p id="chatDescription">A shared chat for everyone in the Main Hall.</p></div><span class="room-tag">PUBLIC ROOM</span></div>
+   <div id="messages" class="messages" aria-live="polite"><div class="empty-chat">☕<strong>The café is quiet...</strong><span>Be the first to leave a little hello.</span></div></div>
+   <form id="chatForm" class="composer"><input id="chatInput" maxlength="300" placeholder="Leave a little message..." autocomplete="off"><button class="send-btn" aria-label="Send message">➤</button></form>
+   <p class="chat-hint">A gentle reminder: be kind, don't share private information, and respect everyone's boundaries.</p>
+  </section>
+ </main>
+ <aside class="rightbar">
+  <div class="right-heading"><h3>Little connections</h3><span>✿</span></div>
+  <p class="muted small">Say hello to someone at the café.</p>
+  <div id="peopleList" class="people-list"><div class="people-empty">Your future café friends will appear here.</div></div>
+  <div class="note-card"><span class="note-icon">💌</span><p class="eyebrow">A NOTE FOR TODAY</p><h3>Small moments<br>make a lovely life.</h3><p>Send a kind message. It might make someone's day.</p></div>
+  <div class="mini-footer">Made with warmth & a little stardust ✧</div>
+ </aside>
+</div>
+<div id="dmModal" class="modal hidden"><div class="modal-card dm-card"><div class="modal-head"><div><p class="eyebrow">A PRIVATE CORNER</p><h3 id="dmTitle">A little conversation</h3></div><button class="icon-btn close-modal" aria-label="Close">×</button></div><div id="dmMessages" class="messages dm-messages"></div><form id="dmForm" class="composer"><input id="dmInput" maxlength="300" placeholder="Write a kind message..." autocomplete="off"><button class="send-btn">➤</button></form><p class="chat-hint">Private messages are visible to you and the recipient. Be thoughtful and keep personal details private.</p></div></div>
+<div id="profileModal" class="modal hidden"><div class="modal-card profile-card"><div class="modal-head"><div><p class="eyebrow">YOUR LITTLE INTRODUCTION</p><h3>Edit your profile</h3></div><button class="icon-btn close-modal" aria-label="Close">×</button></div><form id="profileForm"><label>Choose an avatar</label><div id="avatarChoices" class="avatar-choices"></div><label>Your status<input id="statusInput" maxlength="80" placeholder="Sipping something warm ☕"></label><button class="primary full">Save changes</button></form></div></div>
+<div id="toast" class="toast" role="status"></div>
+<script src="/socket.io/socket.io.js"></script><script src="/app.js"></script>
+</body></html>
